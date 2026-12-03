@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      Sparky's side panel inside AI Intake and ITAA (src/sparky-panel/). Nothing but this origin: no outside scripts,
+      styles, fonts or images, and requests only to this platform's own API. A meta CSP can't set frame-ancestors:
+      the header "Content-Security-Policy: frame-ancestors <the app origins in SPARKY_EMBED_APPS>" belongs on
+      /sparky-panel.html where the frontend is served. Until then the panel relies on having no session of its own:
+      a page that frames it gets nothing without the app's Firebase ID token.
+      (vite.config.js leaves this policy out of the dev server only, whose React refresh needs an inline script.)
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/brand/apps/sparky.svg" />
+    <title>Sparky</title>
+    <script type="module" crossorigin src="/assets/sparky-panel-BMqu_N8v.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/SparkyChat-tjUu74ZN.js">
+    <link rel="stylesheet" crossorigin href="/assets/SparkyChat-t_Caz79X.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
